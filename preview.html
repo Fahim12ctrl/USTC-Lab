@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>USTC Laboratory Inventory</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:20px;
+background:#f5f5f5;
+}
+
+header{
+background:#0056a3;
+color:white;
+padding:15px;
+text-align:center;
+border-radius:8px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#0056a3;
+color:white;
+}
+
+input,select{
+padding:8px;
+margin:5px;
+}
+
+button{
+padding:8px 15px;
+background:#0056a3;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#003f78;
+}
+
+.signature{
+margin-top:60px;
+display:flex;
+justify-content:space-between;
+}
+
+.sigbox{
+width:40%;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>USTC Laboratory Inventory System</h1>
+<h3>Department of Pharmacy</h3>
+</header>
+
+<h2>Add Inventory Item</h2>
+
+<input type="text" id="name" placeholder="Item Name">
+<input type="text" id="spec" placeholder="Specification">
+<input type="number" id="qty" placeholder="Quantity">
+<select id="unit">
+<option>mL</option>
+<option>L</option>
+<option>g</option>
+<option>kg</option>
+<option>Piece</option>
+</select>
+
+<button onclick="addItem()">Add Item</button>
+
+<h2>Inventory</h2>
+
+<table id="inventoryTable">
+<tr>
+<th>Name</th>
+<th>Specification</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Issue</th>
+</tr>
+</table>
+
+<div class="signature">
+
+<div class="sigbox">
+<br><br><br>
+_____________________<br>
+Chairman<br>
+Department of Pharmacy
+</div>
+
+<div class="sigbox">
+<br><br><br>
+_____________________<br>
+Dean<br>
+Faculty of Pharmaceutical Sciences
+</div>
+
+</div>
+
+<script>
+
+let inventory=[];
+
+function addItem(){
+
+let item={
+name:document.getElementById("name").value,
+spec:document.getElementById("spec").value,
+qty:Number(document.getElementById("qty").value),
+unit:document.getElementById("unit").value
+};
+
+inventory.push(item);
+renderTable();
+}
+
+function issueItem(index){
+
+let amount=prompt("Enter quantity to issue:");
+
+if(amount===null) return;
+
+amount=Number(amount);
+
+if(amount>inventory[index].qty){
+alert("Not enough stock");
+return;
+}
+
+inventory[index].qty-=amount;
+
+renderTable();
+}
+
+function renderTable(){
+
+let table=document.getElementById("inventoryTable");
+
+table.innerHTML=`
+<tr>
+<th>Name</th>
+<th>Specification</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Issue</th>
+</tr>
+`;
+
+inventory.forEach((item,index)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${item.name}</td>
+<td>${item.spec}</td>
+<td>${item.qty}</td>
+<td>${item.unit}</td>
+<td>
+<button onclick="issueItem(${index})">
+Issue
+</button>
+</td>
+</tr>
+`;
+
+});
+}
+
+</script>
+
+</body>
+</html>
